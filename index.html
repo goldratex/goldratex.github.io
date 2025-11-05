@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track real-time gold and silver prices with GoldRateX. Get instant updates for all karats, global markets, and live market analysis.">
+    <meta name="keywords" content="gold price, silver price, live gold rates, precious metals, gold market, investment">
+    <title>Real-Time Gold & Silver Price Tracker - GoldRateX</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '💰';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            top: -50px;
+            right: -50px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            color: #1a202c;
+            margin-bottom: 15px;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5em;
+            color: #2d3748;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .hero .cta-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.3em;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .hero .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section h2 {
+            font-size: 2.3em;
+            color: #1a202c;
+            margin-bottom: 25px;
+            font-weight: 700;
+            border-left: 6px solid #ffd700;
+            padding-left: 20px;
+        }
+
+        .section p {
+            font-size: 1.15em;
+            line-height: 1.9;
+            color: #4a5568;
+            margin-bottom: 20px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .feature-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 35px;
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .feature-box h3 {
+            font-size: 1.5em;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .feature-box p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.05em;
+            line-height: 1.7;
+        }
+
+        .benefits {
+            background: #f7fafc;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 40px 0;
+        }
+
+        .benefits ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .benefits li {
+            padding: 15px 0;
+            padding-left: 40px;
+            font-size: 1.15em;
+            color: #2d3748;
+            position: relative;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .benefits li:last-child {
+            border-bottom: none;
+        }
+
+        .benefits li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #ffd700;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .stats-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 50px 40px;
+            margin: 50px -40px;
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 3.5em;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .why-section {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            padding: 50px;
+            border-radius: 15px;
+            margin: 50px 0;
+            text-align: center;
+        }
+
+        .why-section h2 {
+            color: #1a202c;
+            border: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .why-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .why-card h3 {
+            color: #1a202c;
+            font-size: 1.3em;
+            margin-bottom: 12px;
+        }
+
+        .why-card p {
+            color: #4a5568;
+            font-size: 1em;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 60px 40px;
+            margin: 50px -40px;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            color: white;
+            border: none;
+            padding: 0;
+            font-size: 2.8em;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            color: white;
+            font-size: 1.4em;
+            margin-bottom: 30px;
+        }
+
+        .cta-button-large {
+            display: inline-block;
+            background: white;
+            color: #f5576c;
+            padding: 22px 60px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.5em;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button-large:hover {
+            transform: scale(1.08);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .footer {
+            background: #1a202c;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .footer-link {
+            display: inline-block;
+            background: #ffd700;
+            color: #1a202c;
+            padding: 15px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link:hover {
+            background: #ffed4e;
+            transform: translateY(-2px);
+        }
+
+        .footer p {
+            margin: 10px 0;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2em;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2em;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .section h2 {
+                font-size: 1.8em;
+            }
+
+            .features-grid,
+            .why-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-section,
+            .cta-section {
+                margin: 30px -20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>🏆 GoldRateX</h1>
+            <p class="subtitle">Real-Time Gold & Silver Price Tracking Platform</p>
+            <a href="https://goldratex.com/" class="cta-primary" target="_blank" rel="noopener">Start Tracking Now →</a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Introduction -->
+            <div class="section">
+                <h2>Your Ultimate Precious Metals Price Tracker</h2>
+                <p>Welcome to the most comprehensive gold and silver price tracking solution. GoldRateX provides real-time updates from global and local markets, ensuring you never miss important price movements in the precious metals market.</p>
+                <p>Whether you're an investor, trader, jeweler, or simply monitoring gold prices for personal purchases, our platform delivers accurate, instant data with professional-grade analysis tools.</p>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="features-grid">
+                <div class="feature-box">
+                    <span class="feature-icon">⚡</span>
+                    <h3>Real-Time Updates</h3>
+                    <p>Live price updates every second from major global exchanges. Never miss a market opportunity with our instant notification system.</p>
+                </div>
+                <div class="feature-box">
+                    <span class="feature-icon">🌍</span>
+                    <h3>Global Coverage</h3>
+                    <p>Track prices from LBMA, COMEX, and local markets worldwide. Multi-currency support for seamless international trading.</p>
+                </div>
+                <div class="feature-box">
+                    <span class="feature-icon">💎</span>
+                    <h3>All Karat Types</h3>
+                    <p>Complete pricing for 24K, 22K, 21K, 18K, and 14K gold with detailed purity breakdowns and conversion tools.</p>
+                </div>
+                <div class="feature-box">
+                    <span class="feature-icon">📊</span>
+                    <h3>Market Analysis</h3>
+                    <p>Professional charts, technical indicators, and expert insights to help you make informed investment decisions.</p>
+                </div>
+                <div class="feature-box">
+                    <span class="feature-icon">📱</span>
+                    <h3>Mobile Optimized</h3>
+                    <p>Access from any device - desktop, tablet, or smartphone. Responsive design for seamless experience everywhere.</p>
+                </div>
+                <div class="feature-box">
+                    <span class="feature-icon">🔔</span>
+                    <h3>Price Alerts</h3>
+                    <p>Set custom price alerts and get notified instantly when gold or silver reaches your target levels.</p>
+                </div>
+            </div>
+
+            <!-- Benefits Section -->
+            <div class="section">
+                <h2>Why Track Precious Metals Prices?</h2>
+                <div class="benefits">
+                    <ul>
+                        <li>Protect your wealth against inflation and economic uncertainty</li>
+                        <li>Identify optimal buying and selling opportunities in real-time</li>
+                        <li>Diversify your investment portfolio with tangible assets</li>
+                        <li>Make informed decisions for jewelry purchases and special occasions</li>
+                        <li>Track industrial demand and market trends for silver</li>
+                        <li>Hedge against currency devaluation and market volatility</li>
+                        <li>Stay ahead of geopolitical events affecting precious metals</li>
+                        <li>Compare prices across different markets and time periods</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="stats-section">
+                <h2 style="color: white; text-align: center; border: none; padding: 0;">Trusted by Thousands Worldwide</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Market Monitoring</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">150+</div>
+                        <div class="stat-label">Countries Served</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Precious Metals</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">1sec</div>
+                        <div class="stat-label">Update Speed</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why Choose Us -->
+            <div class="why-section">
+                <h2>Why Choose GoldRateX?</h2>
+                <div class="why-grid">
+                    <div class="why-card">
+                        <h3>🎯 Accurate Data</h3>
+                        <p>Sourced from trusted exchanges like LBMA and COMEX for maximum reliability</p>
+                    </div>
+                    <div class="why-card">
+                        <h3>🚀 Lightning Fast</h3>
+                        <p>Real-time updates with minimal latency for time-sensitive trading decisions</p>
+                    </div>
+                    <div class="why-card">
+                        <h3>📈 Advanced Charts</h3>
+                        <p>Professional-grade charting tools with multiple timeframes and indicators</p>
+                    </div>
+                    <div class="why-card">
+                        <h3>🔒 Secure Platform</h3>
+                        <p>Enterprise-level security protecting your data and privacy</p>
+                    </div>
+                    <div class="why-card">
+                        <h3>💯 Free Access</h3>
+                        <p>No registration required for basic features, start tracking immediately</p>
+                    </div>
+                    <div class="why-card">
+                        <h3>🌐 Multi-Language</h3>
+                        <p>Available in multiple languages for global audience accessibility</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- What We Offer -->
+            <div class="section">
+                <h2>Comprehensive Market Coverage</h2>
+                <p>GoldRateX provides complete coverage of precious metals markets:</p>
+                <div class="benefits">
+                    <ul>
+                        <li>Gold prices in multiple currencies (USD, EUR, GBP, INR, AED, and more)</li>
+                        <li>Silver prices with industrial and investment-grade distinctions</li>
+                        <li>Platinum and palladium prices for advanced traders</li>
+                        <li>Historical data with customizable date ranges (daily, weekly, monthly, yearly)</li>
+                        <li>Gold-to-silver ratio tracking for strategic trading</li>
+                        <li>Mining stocks and ETF performance indicators</li>
+                        <li>Central bank gold reserves and policy updates</li>
+                        <li>Economic calendar with events affecting precious metals</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Understanding Markets -->
+            <div class="section">
+                <h2>Understanding Gold & Silver Markets</h2>
+                <p>Precious metals prices are influenced by multiple interconnected factors. Our platform helps you understand and navigate these complex dynamics:</p>
+                <div class="benefits">
+                    <ul>
+                        <li>Supply and demand dynamics from mining operations and recycling</li>
+                        <li>Central bank policies and interest rate decisions impacting valuations</li>
+                        <li>US Dollar strength correlation with gold prices</li>
+                        <li>Geopolitical tensions creating safe-haven demand</li>
+                        <li>Industrial demand fluctuations, especially for silver</li>
+                        <li>Investment demand through ETFs and physical bullion purchases</li>
+                        <li>Jewelry consumption trends in major markets like India and China</li>
+                        <li>Technical analysis patterns and support/resistance levels</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2>Ready to Start Tracking?</h2>
+            <p>Join thousands of investors and traders who trust GoldRateX</p>
+            <a href="https://goldratex.com/" class="cta-button-large" target="_blank" rel="noopener">Visit GoldRateX.com Now</a>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <h3 style="margin-bottom: 20px; font-size: 1.8em;">🌟 Start Your Precious Metals Journey Today</h3>
+            <a href="https://goldratex.com/" class="footer-link" target="_blank" rel="noopener">Go to GoldRateX.com</a>
+            <p style="margin-top: 30px; font-size: 1.2em;"><strong>GoldRateX.com</strong></p>
+            <p>Real-time gold and silver prices | Global market coverage | Instant updates | Expert analysis</p>
+            <p style="margin-top: 20px; opacity: 0.7;">Your trusted platform for precious metals pricing</p>
+        </div>
+    </div>
+</body>
+</html>
