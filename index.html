@@ -32,18 +32,28 @@
 
         a { text-decoration: none; color: inherit; }
 
-        /* ── NAV ── */
-        nav {
+        /* ─── UNIVERSAL INNER WRAPPER ─── */
+        .inner {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ─── NAV ─── */
+        .nav-outer {
             background: var(--dark);
             border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-outer .inner {
             height: 62px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 60px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            position: relative;
         }
 
         .logo {
@@ -53,127 +63,121 @@
             letter-spacing: -0.3px;
         }
 
-        .nav-links {
-            list-style: none;
+        /* ─── HAMBURGER ─── */
+        .hamburger {
             display: flex;
-            gap: 32px;
-            align-items: center;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 38px;
+            height: 38px;
+            cursor: pointer;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 8px;
+            transition: border-color 0.2s;
+            flex-shrink: 0;
         }
 
-        .nav-links a {
-            font-size: 0.85em;
+        .hamburger:hover { border-color: var(--gold); }
+
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: var(--text);
+            border-radius: 2px;
+            transition: all 0.25s ease;
+            transform-origin: center;
+        }
+
+        /* Animate hamburger to X */
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* ─── MOBILE MENU DROPDOWN ─── */
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 62px;
+            left: 0;
+            right: 0;
+            background: var(--dark);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            z-index: 99;
+        }
+
+        .mobile-menu.open { display: block; }
+
+        .mobile-menu ul {
+            list-style: none;
+            padding: 12px 0;
+        }
+
+        .mobile-menu li a {
+            display: block;
+            padding: 14px 20px;
+            font-size: 0.95em;
             font-weight: 500;
-            color: var(--muted);
-            transition: color 0.2s;
-            letter-spacing: 0.3px;
+            color: var(--text);
+            border-bottom: 1px solid var(--border);
+            transition: color 0.2s, background 0.2s;
         }
 
-        .nav-links a:hover { color: var(--white); }
+        .mobile-menu li:last-child a { border-bottom: none; }
+        .mobile-menu li a:hover { color: var(--gold); background: rgba(200,150,12,0.04); }
 
-        .nav-cta {
+        .mobile-menu .m-cta {
+            display: block;
+            margin: 16px 20px 20px;
             background: var(--gold);
             color: var(--black) !important;
-            padding: 8px 20px;
+            padding: 14px 20px !important;
             border-radius: 5px;
             font-weight: 700 !important;
+            text-align: center;
+            border-bottom: none !important;
+            transition: background 0.2s !important;
         }
 
-        .nav-cta:hover { background: var(--gold-hover) !important; }
+        .mobile-menu .m-cta:hover { background: var(--gold-hover) !important; }
 
-        /* ── HERO ── */
-        .hero {
-            background: var(--dark);
-            padding: 90px 60px 80px;
-            border-bottom: 1px solid var(--border);
+        /* Desktop nav links — hidden on mobile */
+        .nav-links {
+            display: none;
         }
 
-        .hero-inner {
-            max-width: 780px;
-        }
+        /* ─── TOPBAR ─── */
+        .topbar-outer { background: var(--gold); }
 
-        .tag {
-            display: inline-block;
-            background: rgba(200, 150, 12, 0.1);
-            border: 1px solid rgba(200, 150, 12, 0.25);
-            color: var(--gold);
-            font-size: 0.72em;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            padding: 5px 14px;
-            border-radius: 3px;
-            margin-bottom: 24px;
-        }
-
-        .hero h1 {
-            font-size: 3.6em;
-            font-weight: 800;
-            color: var(--white);
-            line-height: 1.1;
-            letter-spacing: -1.5px;
-            margin-bottom: 22px;
-        }
-
-        .hero h1 span { color: var(--gold); }
-
-        .hero-lead {
-            font-size: 1.15em;
-            color: var(--muted);
-            max-width: 640px;
-            margin-bottom: 40px;
-            font-weight: 400;
-            line-height: 1.75;
-        }
-
-        .hero-actions {
+        .topbar-outer .inner {
+            padding-top: 12px;
+            padding-bottom: 12px;
             display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-
-        .btn-gold {
-            display: inline-block;
-            background: var(--gold);
-            color: var(--black);
-            padding: 14px 34px;
-            font-weight: 700;
-            font-size: 0.9em;
-            border-radius: 5px;
-            transition: background 0.2s;
-        }
-
-        .btn-gold:hover { background: var(--gold-hover); }
-
-        .btn-outline {
-            display: inline-block;
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 14px 34px;
-            font-weight: 500;
-            font-size: 0.9em;
-            border-radius: 5px;
-            transition: border-color 0.2s;
-        }
-
-        .btn-outline:hover { border-color: var(--muted); }
-
-        /* ── INTRO STRIP ── */
-        .strip {
-            background: var(--gold);
-            padding: 18px 60px;
-            display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: space-between;
-            gap: 20px;
+            gap: 12px;
+            text-align: center;
         }
 
-        .strip p {
-            font-size: 0.9em;
+        .topbar-outer p {
+            font-size: 0.85em;
             font-weight: 600;
             color: var(--black);
+            line-height: 1.5;
         }
 
-        .strip a {
+        .topbar-outer a {
             background: var(--black);
             color: var(--gold);
             padding: 8px 22px;
@@ -184,22 +188,100 @@
             transition: background 0.2s;
         }
 
-        .strip a:hover { background: #222; }
+        .topbar-outer a:hover { background: #222; }
 
-        /* ── SHARED LAYOUT ── */
-        .page-inner {
-            max-width: 1160px;
-            margin: 0 auto;
-        }
-
-        /* ── SECTION ── */
-        section {
-            padding: 80px 60px;
+        /* ─── HERO ─── */
+        .hero-outer {
+            background: var(--dark);
             border-bottom: 1px solid var(--border);
         }
 
+        .hero-outer .inner {
+            padding-top: 60px;
+            padding-bottom: 60px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(200,150,12,0.1);
+            border: 1px solid rgba(200,150,12,0.25);
+            color: var(--gold);
+            font-size: 0.68em;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 3px;
+            margin-bottom: 20px;
+        }
+
+        .hero-outer h1 {
+            font-size: 2.2em;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 18px;
+        }
+
+        .hero-outer h1 span { color: var(--gold); }
+
+        .hero-lead {
+            font-size: 0.97em;
+            color: var(--muted);
+            margin-bottom: 32px;
+            font-weight: 400;
+            line-height: 1.75;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-gold {
+            display: block;
+            background: var(--gold);
+            color: var(--black);
+            padding: 15px 34px;
+            font-weight: 700;
+            font-size: 0.9em;
+            border-radius: 5px;
+            text-align: center;
+            transition: background 0.2s;
+        }
+
+        .btn-gold:hover { background: var(--gold-hover); }
+
+        .btn-outline {
+            display: block;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 15px 34px;
+            font-weight: 500;
+            font-size: 0.9em;
+            border-radius: 5px;
+            text-align: center;
+            transition: border-color 0.2s;
+        }
+
+        .btn-outline:hover { border-color: var(--muted); }
+
+        /* ─── SECTIONS ─── */
+        .sec-outer {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sec-outer.alt { background: var(--dark); }
+
+        .sec-outer .inner {
+            padding-top: 56px;
+            padding-bottom: 56px;
+        }
+
         .sec-label {
-            font-size: 0.7em;
+            font-size: 0.68em;
             font-weight: 700;
             letter-spacing: 2.5px;
             text-transform: uppercase;
@@ -208,111 +290,147 @@
         }
 
         .sec-title {
-            font-size: 2em;
+            font-size: 1.7em;
             font-weight: 800;
             color: var(--white);
             letter-spacing: -0.5px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             line-height: 1.2;
         }
 
         .sec-body {
-            font-size: 0.97em;
+            font-size: 0.93em;
             color: var(--muted);
             line-height: 1.85;
-            max-width: 820px;
         }
 
         .sec-body + .sec-body { margin-top: 16px; }
 
-        /* ── TWO-COLUMN ARTICLE ── */
+        /* ─── TWO COL — stacked on mobile ─── */
         .two-col {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            margin-top: 44px;
-            align-items: start;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            margin-top: 36px;
         }
 
         .col-text h3 {
-            font-size: 1.15em;
+            font-size: 1.05em;
             font-weight: 700;
             color: var(--white);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .col-text p {
-            font-size: 0.93em;
+            font-size: 0.91em;
             color: var(--muted);
             line-height: 1.85;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
-        /* ── HIGHLIGHT BOX ── */
+        /* ─── HIGHLIGHT ─── */
         .highlight {
             background: var(--card);
             border-left: 3px solid var(--gold);
-            padding: 24px 28px;
-            border-radius: 0 6px 6px 0;
+            padding: 18px 20px;
+            border-radius: 0 5px 5px 0;
+            margin-bottom: 12px;
         }
 
+        .highlight:last-child { margin-bottom: 0; }
+
         .highlight p {
-            font-size: 0.92em;
+            font-size: 0.88em;
             color: var(--text);
             line-height: 1.8;
         }
 
         .highlight strong { color: var(--gold); }
 
-        /* ── CARDS GRID ── */
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
+        /* ─── TABLE — scrollable on mobile ─── */
+        .table-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 28px;
+            border-radius: 5px;
+        }
+
+        .data-table {
+            width: 100%;
+            min-width: 520px;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            background: var(--card2);
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 0.72em;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--muted);
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .data-table td {
+            padding: 15px 16px;
+            font-size: 0.88em;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+        .data-table td:first-child { font-weight: 700; color: var(--white); }
+
+        /* ─── CARDS — single column on mobile ─── */
+        .cards-grid {
+            display: flex;
+            flex-direction: column;
             gap: 2px;
-            margin-top: 44px;
+            margin-top: 36px;
         }
 
         .card {
             background: var(--card);
-            padding: 34px 28px;
+            padding: 28px 22px;
             border-top: 2px solid var(--border);
-            transition: border-color 0.25s;
+            transition: border-top-color 0.2s;
         }
 
         .card:hover { border-top-color: var(--gold); }
 
-        .card-icon {
-            font-size: 1.6em;
-            margin-bottom: 14px;
-        }
+        .card-icon { font-size: 1.5em; margin-bottom: 12px; }
 
         .card h3 {
-            font-size: 1em;
+            font-size: 0.97em;
             font-weight: 700;
             color: var(--white);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .card p {
-            font-size: 0.87em;
+            font-size: 0.86em;
             color: var(--muted);
             line-height: 1.75;
         }
 
-        /* ── FACTORS LIST ── */
+        /* ─── FACTORS ─── */
         .factors {
             display: flex;
             flex-direction: column;
             gap: 2px;
-            margin-top: 44px;
+            margin-top: 36px;
         }
 
         .factor {
             background: var(--card);
             display: grid;
-            grid-template-columns: 56px 1fr;
-            gap: 20px;
-            padding: 28px;
+            grid-template-columns: 48px 1fr;
+            gap: 16px;
+            padding: 22px 18px;
             align-items: start;
             transition: background 0.2s;
         }
@@ -320,106 +438,78 @@
         .factor:hover { background: var(--card2); }
 
         .factor-num {
-            font-size: 1.4em;
+            font-size: 1.3em;
             font-weight: 800;
             color: var(--border);
             line-height: 1;
         }
 
         .factor h4 {
-            font-size: 0.97em;
+            font-size: 0.94em;
             font-weight: 700;
             color: var(--white);
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
 
         .factor p {
-            font-size: 0.87em;
+            font-size: 0.85em;
             color: var(--muted);
             line-height: 1.7;
         }
 
-        /* ── COMPARISON TABLE ── */
-        .compare-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 44px;
-        }
-
-        .compare-table th {
-            background: var(--card2);
-            padding: 14px 20px;
-            text-align: left;
-            font-size: 0.75em;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: var(--muted);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .compare-table th:first-child { color: var(--gold); }
-
-        .compare-table td {
-            padding: 18px 20px;
-            font-size: 0.9em;
-            border-bottom: 1px solid var(--border);
-            color: var(--text);
-        }
-
-        .compare-table tr:last-child td { border-bottom: none; }
-        .compare-table tr:hover td { background: rgba(255,255,255,0.02); }
-        .compare-table td:first-child { font-weight: 700; color: var(--white); }
-
-        /* ── BIG QUOTE ── */
-        .big-quote {
+        /* ─── QUOTE ─── */
+        .quote-outer {
             background: var(--card);
-            padding: 60px;
-            text-align: center;
             border-top: 1px solid var(--border);
             border-bottom: 1px solid var(--border);
         }
 
-        .big-quote blockquote {
-            font-size: 1.8em;
+        .quote-outer .inner {
+            padding-top: 56px;
+            padding-bottom: 56px;
+            text-align: center;
+        }
+
+        .quote-outer blockquote {
+            font-size: 1.4em;
             font-weight: 700;
             color: var(--white);
             line-height: 1.4;
-            letter-spacing: -0.5px;
-            max-width: 760px;
-            margin: 0 auto 20px;
+            letter-spacing: -0.3px;
+            margin: 0 auto 16px;
         }
 
-        .big-quote blockquote span { color: var(--gold); }
+        .quote-outer blockquote span { color: var(--gold); }
 
-        .big-quote cite {
-            font-size: 0.82em;
+        .quote-outer cite {
+            font-size: 0.8em;
             color: var(--muted);
             font-style: normal;
         }
 
-        /* ── CTA BLOCK ── */
-        .cta-block {
-            background: var(--gold);
-            padding: 80px 60px;
+        /* ─── CTA ─── */
+        .cta-outer { background: var(--gold); }
+
+        .cta-outer .inner {
+            padding-top: 60px;
+            padding-bottom: 60px;
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 40px;
-            flex-wrap: wrap;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 28px;
         }
 
-        .cta-block h2 {
-            font-size: 2.2em;
+        .cta-outer h2 {
+            font-size: 1.8em;
             font-weight: 800;
             color: var(--black);
             letter-spacing: -0.5px;
             line-height: 1.2;
         }
 
-        .cta-block p {
-            font-size: 1em;
-            color: rgba(0,0,0,0.6);
+        .cta-outer p {
+            font-size: 0.95em;
+            color: rgba(0,0,0,0.55);
             margin-top: 8px;
         }
 
@@ -427,7 +517,7 @@
             display: inline-block;
             background: var(--black);
             color: var(--gold);
-            padding: 16px 44px;
+            padding: 16px 36px;
             font-weight: 700;
             font-size: 0.95em;
             border-radius: 5px;
@@ -437,32 +527,36 @@
 
         .btn-black:hover { background: #1a1a1a; }
 
-        /* ── FOOTER ── */
-        footer {
+        /* ─── FOOTER ─── */
+        .footer-outer {
             background: var(--dark);
             border-top: 1px solid var(--border);
-            padding: 56px 60px 28px;
         }
 
-        .footer-top {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 50px;
-            margin-bottom: 48px;
+        .footer-outer .inner {
+            padding-top: 48px;
+            padding-bottom: 24px;
+        }
+
+        .footer-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            margin-bottom: 40px;
         }
 
         .f-logo {
             font-size: 1.4em;
             font-weight: 800;
             color: var(--gold);
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .f-desc {
             font-size: 0.85em;
             color: var(--muted);
             line-height: 1.75;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
 
         .f-link {
@@ -473,20 +567,28 @@
             font-weight: 700;
             font-size: 0.82em;
             border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .f-link:hover { background: var(--gold-hover); }
+
+        .footer-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
         }
 
         .f-col h5 {
-            font-size: 0.68em;
+            font-size: 0.66em;
             font-weight: 700;
             letter-spacing: 2px;
             text-transform: uppercase;
             color: var(--muted);
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .f-col ul { list-style: none; }
-
-        .f-col li { margin-bottom: 9px; }
+        .f-col li { margin-bottom: 8px; }
 
         .f-col a {
             color: #555;
@@ -498,56 +600,237 @@
 
         .footer-bottom {
             border-top: 1px solid var(--border);
-            padding-top: 22px;
+            padding-top: 20px;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            flex-direction: column;
+            gap: 8px;
+            align-items: flex-start;
         }
 
-        .footer-bottom p {
-            font-size: 0.76em;
-            color: #3a3a3a;
+        .footer-bottom p { font-size: 0.75em; color: #3a3a3a; }
+        .footer-bottom a { font-size: 0.75em; color: var(--gold); }
+
+        /* ══════════════════════════════════════
+           TABLET — 640px+
+        ══════════════════════════════════════ */
+        @media (min-width: 640px) {
+            .inner { padding: 0 28px; }
+
+            .topbar-outer .inner {
+                flex-direction: row;
+                text-align: left;
+            }
+
+            .hero-outer .inner {
+                padding-top: 70px;
+                padding-bottom: 70px;
+            }
+
+            .hero-outer h1 { font-size: 2.8em; }
+
+            .hero-actions {
+                flex-direction: row;
+            }
+
+            .btn-gold,
+            .btn-outline {
+                display: inline-block;
+            }
+
+            .sec-title { font-size: 1.9em; }
+
+            .cards-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 2px;
+            }
+
+            .quote-outer blockquote { font-size: 1.6em; }
+
+            .cta-outer h2 { font-size: 2em; }
+
+            .footer-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+
+            .footer-cols { display: contents; }
+
+            .footer-bottom {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
         }
 
-        .footer-bottom a {
-            font-size: 0.76em;
-            color: var(--gold);
-        }
+        /* ══════════════════════════════════════
+           DESKTOP — 960px+
+        ══════════════════════════════════════ */
+        @media (min-width: 960px) {
+            .inner { padding: 0 40px; }
 
-        /* ── RESPONSIVE ── */
-        @media (max-width: 900px) {
-            nav, section, .strip, .cta-block, footer { padding-left: 22px; padding-right: 22px; }
-            .hero { padding: 60px 22px 50px; }
-            .hero h1 { font-size: 2.4em; }
-            .two-col, .cards { grid-template-columns: 1fr; }
-            .cards { gap: 2px; }
-            .nav-links { display: none; }
-            .big-quote { padding: 40px 22px; }
-            .big-quote blockquote { font-size: 1.3em; }
-            .cta-block { flex-direction: column; align-items: flex-start; }
-            .footer-top { grid-template-columns: 1fr 1fr; gap: 30px; }
-            .footer-bottom { flex-direction: column; gap: 8px; }
-            .strip { flex-direction: column; text-align: center; }
+            /* Show desktop nav, hide hamburger */
+            .hamburger { display: none; }
+            .mobile-menu { display: none !important; }
+
+            .nav-links {
+                display: flex;
+                list-style: none;
+                gap: 32px;
+                align-items: center;
+            }
+
+            .nav-links a {
+                font-size: 0.85em;
+                font-weight: 500;
+                color: var(--muted);
+                transition: color 0.2s;
+            }
+
+            .nav-links a:hover { color: var(--white); }
+
+            .nav-cta {
+                background: var(--gold);
+                color: var(--black) !important;
+                padding: 8px 20px;
+                border-radius: 5px;
+                font-weight: 700 !important;
+                transition: background 0.2s;
+            }
+
+            .nav-cta:hover { background: var(--gold-hover) !important; }
+
+            .topbar-outer .inner { gap: 20px; }
+
+            .hero-outer .inner {
+                padding-top: 90px;
+                padding-bottom: 80px;
+            }
+
+            .hero-outer h1 {
+                font-size: 3.6em;
+                max-width: 700px;
+                letter-spacing: -1.5px;
+            }
+
+            .hero-lead {
+                font-size: 1.1em;
+                max-width: 620px;
+            }
+
+            .sec-outer .inner {
+                padding-top: 80px;
+                padding-bottom: 80px;
+            }
+
+            .sec-title { font-size: 2em; }
+
+            .sec-body { max-width: 820px; }
+
+            .two-col {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 60px;
+                margin-top: 44px;
+            }
+
+            .cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+                margin-top: 44px;
+            }
+
+            .factors { margin-top: 44px; }
+
+            .factor {
+                grid-template-columns: 56px 1fr;
+                gap: 20px;
+                padding: 28px;
+            }
+
+            .factor-num { font-size: 1.4em; }
+
+            .quote-outer .inner {
+                padding-top: 70px;
+                padding-bottom: 70px;
+            }
+
+            .quote-outer blockquote {
+                font-size: 1.8em;
+                max-width: 720px;
+                letter-spacing: -0.5px;
+            }
+
+            .cta-outer .inner {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: 40px;
+                padding-top: 80px;
+                padding-bottom: 80px;
+            }
+
+            .cta-outer h2 { font-size: 2.2em; }
+
+            .footer-grid {
+                grid-template-columns: 2fr 1fr 1fr 1fr;
+                gap: 50px;
+                margin-bottom: 48px;
+            }
+
+            .footer-cols { display: contents; }
+
+            .footer-bottom { padding-top: 22px; }
         }
     </style>
 </head>
 <body>
 
 <!-- NAV -->
-<nav>
-    <a href="https://goldratex.com/" class="logo" target="_blank" rel="noopener">GoldRateX</a>
-    <ul class="nav-links">
-        <li><a href="#gold">Gold</a></li>
-        <li><a href="#silver">Silver</a></li>
-        <li><a href="#markets">Markets</a></li>
-        <li><a href="#invest">Investing</a></li>
-        <li><a href="https://goldratex.com/" class="nav-cta" target="_blank" rel="noopener">Live Prices →</a></li>
-    </ul>
-</nav>
+<div class="nav-outer">
+    <div class="inner">
+        <a href="https://goldratex.com/" class="logo" target="_blank" rel="noopener">GoldRateX</a>
+
+        <!-- Desktop nav -->
+        <ul class="nav-links">
+            <li><a href="#gold">Gold</a></li>
+            <li><a href="#silver">Silver</a></li>
+            <li><a href="#markets">Markets</a></li>
+            <li><a href="#invest">Investing</a></li>
+            <li><a href="https://goldratex.com/" class="nav-cta" target="_blank" rel="noopener">Live Prices →</a></li>
+        </ul>
+
+        <!-- Mobile hamburger -->
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+
+    <!-- Mobile dropdown menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#gold" class="menu-link">Gold</a></li>
+            <li><a href="#silver" class="menu-link">Silver</a></li>
+            <li><a href="#markets" class="menu-link">Markets</a></li>
+            <li><a href="#invest" class="menu-link">Investing</a></li>
+        </ul>
+        <a href="https://goldratex.com/" class="m-cta" target="_blank" rel="noopener">Live Prices →</a>
+    </div>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar-outer">
+    <div class="inner">
+        <p>📊 Want real-time gold &amp; silver prices? Visit our main platform for live market data, charts, and price alerts.</p>
+        <a href="https://goldratex.com/" target="_blank" rel="noopener">Open GoldRateX.com</a>
+    </div>
+</div>
 
 <!-- HERO -->
-<section class="hero" style="border-bottom:1px solid var(--border);">
-    <div class="hero-inner">
+<div class="hero-outer">
+    <div class="inner">
         <div class="tag">Precious Metals · Education &amp; Guide</div>
         <h1>Everything About<br><span>Gold &amp; Silver</span><br>In One Place</h1>
         <p class="hero-lead">From ancient currencies to modern investment assets — understand what drives precious metals, how global markets work, and why millions of people around the world trust gold and silver to protect their wealth.</p>
@@ -556,17 +839,11 @@
             <a href="#gold" class="btn-outline">Read the Guide</a>
         </div>
     </div>
-</section>
-
-<!-- STRIP -->
-<div class="strip">
-    <p>📊 Want real-time gold &amp; silver prices? Visit our main platform for live market data, charts, and price alerts.</p>
-    <a href="https://goldratex.com/" target="_blank" rel="noopener">Open GoldRateX.com</a>
 </div>
 
 <!-- GOLD OVERVIEW -->
-<section id="gold">
-    <div class="page-inner">
+<div class="sec-outer" id="gold">
+    <div class="inner">
         <div class="sec-label">Understanding Gold</div>
         <h2 class="sec-title">What Is Gold and Why Does It Matter?</h2>
         <p class="sec-body">Gold is one of the oldest and most universally recognized stores of value in human history. For over 5,000 years, civilizations across the globe have used gold as money, as a symbol of power, and as a reliable way to preserve wealth across generations. Unlike paper currency, gold cannot be printed or inflated away — its supply grows slowly and its physical properties make it uniquely durable.</p>
@@ -580,7 +857,7 @@
                 <p>Despite no longer backing currencies directly, gold remains one of the world's most watched financial assets — and central banks continue to hold it as a reserve asset in significant quantities.</p>
             </div>
             <div>
-                <div class="highlight" style="margin-bottom:16px;">
+                <div class="highlight">
                     <p><strong>Did You Know?</strong> All the gold ever mined in human history — roughly 197,000 metric tons — would fit inside a cube measuring just 22 meters on each side.</p>
                 </div>
                 <div class="highlight">
@@ -589,69 +866,71 @@
             </div>
         </div>
     </div>
-</section>
+</div>
 
 <!-- GOLD KARATS -->
-<section style="background: var(--dark);">
-    <div class="page-inner">
+<div class="sec-outer alt">
+    <div class="inner">
         <div class="sec-label">Gold Purity</div>
         <h2 class="sec-title">Gold Karats Explained</h2>
-        <p class="sec-body">The term "karat" (abbreviated as K or KT) measures the purity of gold. Pure gold is 24 karats. Because pure gold is too soft for everyday use, it is alloyed with other metals like silver, copper, or zinc to increase its hardness and durability. The karat rating tells you exactly how much of the alloy is actual gold.</p>
+        <p class="sec-body">The term "karat" measures the purity of gold. Pure gold is 24 karats. Because pure gold is too soft for everyday use, it is alloyed with other metals like silver, copper, or zinc to increase hardness and durability. The karat rating tells you exactly how much of the alloy is actual gold.</p>
 
-        <table class="compare-table">
-            <thead>
-                <tr>
-                    <th>Karat</th>
-                    <th>Gold Purity</th>
-                    <th>Common Uses</th>
-                    <th>Characteristics</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>24 Karat</td>
-                    <td>99.9% Pure</td>
-                    <td>Investment bars, coins, electronics</td>
-                    <td>Brightest yellow, softest, most valuable per gram</td>
-                </tr>
-                <tr>
-                    <td>22 Karat</td>
-                    <td>91.6% Pure</td>
-                    <td>High-end jewelry, coins</td>
-                    <td>Rich color, more durable than 24K, widely used in Middle East &amp; India</td>
-                </tr>
-                <tr>
-                    <td>21 Karat</td>
-                    <td>87.5% Pure</td>
-                    <td>Jewelry in Gulf countries</td>
-                    <td>Preferred in Arab markets, balance of purity and durability</td>
-                </tr>
-                <tr>
-                    <td>18 Karat</td>
-                    <td>75.0% Pure</td>
-                    <td>Fine jewelry, watches, luxury goods</td>
-                    <td>Popular in Europe, available in yellow, white, and rose gold</td>
-                </tr>
-                <tr>
-                    <td>14 Karat</td>
-                    <td>58.3% Pure</td>
-                    <td>Everyday jewelry, engagement rings</td>
-                    <td>Most popular in the US, very durable, affordable</td>
-                </tr>
-                <tr>
-                    <td>10 Karat</td>
-                    <td>41.7% Pure</td>
-                    <td>Budget jewelry</td>
-                    <td>Hardest gold alloy, least valuable per gram</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Karat</th>
+                        <th>Gold Purity</th>
+                        <th>Common Uses</th>
+                        <th>Characteristics</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>24 Karat</td>
+                        <td style="color:var(--gold);font-weight:600;">99.9% Pure</td>
+                        <td>Investment bars, coins, electronics</td>
+                        <td>Brightest yellow, softest, most valuable per gram</td>
+                    </tr>
+                    <tr>
+                        <td>22 Karat</td>
+                        <td style="color:var(--gold);font-weight:600;">91.6% Pure</td>
+                        <td>High-end jewelry, coins</td>
+                        <td>Rich color, more durable — widely used in Middle East &amp; India</td>
+                    </tr>
+                    <tr>
+                        <td>21 Karat</td>
+                        <td style="color:var(--gold);font-weight:600;">87.5% Pure</td>
+                        <td>Jewelry in Gulf countries</td>
+                        <td>Preferred in Arab markets, balance of purity and durability</td>
+                    </tr>
+                    <tr>
+                        <td>18 Karat</td>
+                        <td style="color:var(--gold);font-weight:600;">75.0% Pure</td>
+                        <td>Fine jewelry, watches, luxury goods</td>
+                        <td>Popular in Europe, available in yellow, white, and rose gold</td>
+                    </tr>
+                    <tr>
+                        <td>14 Karat</td>
+                        <td style="color:var(--gold);font-weight:600;">58.3% Pure</td>
+                        <td>Everyday jewelry, engagement rings</td>
+                        <td>Most popular in the US, very durable, affordable</td>
+                    </tr>
+                    <tr>
+                        <td>10 Karat</td>
+                        <td style="color:var(--gold);font-weight:600;">41.7% Pure</td>
+                        <td>Budget jewelry</td>
+                        <td>Hardest gold alloy, least valuable per gram</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
-</section>
+</div>
 
 <!-- SILVER -->
-<section id="silver">
-    <div class="page-inner">
+<div class="sec-outer" id="silver">
+    <div class="inner">
         <div class="sec-label">Understanding Silver</div>
         <h2 class="sec-title">Silver: More Than a Precious Metal</h2>
         <p class="sec-body">Silver occupies a unique position among precious metals. Unlike gold, which is primarily a monetary and investment asset, silver straddles two worlds: it is simultaneously a store of value and a vital industrial commodity. This dual nature makes silver one of the most fascinating and potentially volatile metals to track.</p>
@@ -669,11 +948,11 @@
             </div>
         </div>
     </div>
-</section>
+</div>
 
 <!-- FACTORS -->
-<section id="markets" style="background: var(--dark);">
-    <div class="page-inner">
+<div class="sec-outer alt" id="markets">
+    <div class="inner">
         <div class="sec-label">Market Drivers</div>
         <h2 class="sec-title">What Moves Gold &amp; Silver Prices?</h2>
         <p class="sec-body">Precious metals prices are influenced by a complex web of economic, political, and behavioral factors. Understanding these drivers helps investors make informed decisions and anticipate market movements before they happen.</p>
@@ -690,209 +969,239 @@
                 <div class="factor-num">02</div>
                 <div>
                     <h4>Interest Rates &amp; Central Bank Policy</h4>
-                    <p>Gold pays no interest or dividends. When interest rates rise, bonds and savings accounts become more attractive relative to gold, which can suppress gold prices. When rates fall or remain low, the opportunity cost of holding gold decreases, and demand typically rises. Central bank meetings and interest rate decisions are closely watched events for precious metals investors.</p>
+                    <p>Gold pays no interest or dividends. When interest rates rise, bonds and savings accounts become more attractive relative to gold, which can suppress gold prices. When rates fall or remain low, the opportunity cost of holding gold decreases, and demand typically rises.</p>
                 </div>
             </div>
             <div class="factor">
                 <div class="factor-num">03</div>
                 <div>
                     <h4>Inflation &amp; Real Yields</h4>
-                    <p>Gold is widely viewed as a hedge against inflation — a way to preserve purchasing power when currency loses value. When inflation rises faster than interest rates (resulting in negative real yields), gold typically benefits. Periods of high inflation have historically coincided with strong gold performance.</p>
+                    <p>Gold is widely viewed as a hedge against inflation — a way to preserve purchasing power when currency loses value. When inflation rises faster than interest rates, resulting in negative real yields, gold typically benefits significantly.</p>
                 </div>
             </div>
             <div class="factor">
                 <div class="factor-num">04</div>
                 <div>
                     <h4>Geopolitical Uncertainty</h4>
-                    <p>Wars, political crises, sanctions, and global tensions drive investors toward safe-haven assets. Gold's reputation as a neutral, universally accepted store of value makes it the default beneficiary of fear-driven demand. Major geopolitical events consistently show up as price spikes in gold's historical chart.</p>
+                    <p>Wars, political crises, sanctions, and global tensions drive investors toward safe-haven assets. Gold's reputation as a neutral, universally accepted store of value makes it the default beneficiary of fear-driven demand across every major geopolitical event.</p>
                 </div>
             </div>
             <div class="factor">
                 <div class="factor-num">05</div>
                 <div>
                     <h4>Central Bank Buying &amp; Selling</h4>
-                    <p>Central banks collectively hold thousands of tons of gold in reserve. When major economies — particularly emerging markets like China, India, Russia, or Turkey — significantly increase their gold reserves, it adds substantial demand to the market and can influence long-term price trends.</p>
+                    <p>Central banks collectively hold thousands of tons of gold in reserve. When major economies — particularly emerging markets like China, India, Russia, or Turkey — significantly increase their gold reserves, it adds substantial demand and influences long-term price trends.</p>
                 </div>
             </div>
             <div class="factor">
                 <div class="factor-num">06</div>
                 <div>
                     <h4>Supply from Mining</h4>
-                    <p>Gold mining is a slow, capital-intensive industry. Global gold mine production grows by only about 1-2% per year. Disruptions to major mining operations — from labor strikes to environmental regulations — can tighten supply and support prices. The finite nature of gold deposits gives long-term investors confidence in gold's scarcity value.</p>
+                    <p>Gold mining is a slow, capital-intensive industry. Global gold mine production grows by only about 1–2% per year. Disruptions to major mining operations — from labor strikes to environmental regulations — can tighten supply and support prices for extended periods.</p>
                 </div>
             </div>
             <div class="factor">
                 <div class="factor-num">07</div>
                 <div>
                     <h4>Jewelry Demand</h4>
-                    <p>Jewelry accounts for nearly half of total gold demand globally. India and China are the two largest consumers of gold jewelry in the world. Wedding seasons, festivals, and cultural traditions in these countries can create predictable seasonal demand patterns that influence global prices throughout the year.</p>
+                    <p>Jewelry accounts for nearly half of total gold demand globally. India and China are the two largest consumers of gold jewelry in the world. Wedding seasons, festivals, and cultural traditions in these countries create predictable seasonal demand patterns that influence global prices.</p>
                 </div>
             </div>
             <div class="factor">
                 <div class="factor-num">08</div>
                 <div>
                     <h4>ETF &amp; Investment Flows</h4>
-                    <p>Gold Exchange Traded Funds (ETFs) allow investors to gain exposure to gold without physically holding it. Large inflows or outflows from major gold ETFs can move prices significantly. When investors globally shift their allocation toward or away from gold ETFs, it creates measurable buying or selling pressure in the physical market.</p>
+                    <p>Gold Exchange Traded Funds allow investors to gain exposure to gold without physically holding it. Large inflows or outflows from major gold ETFs can move prices significantly, creating measurable buying or selling pressure that directly affects the physical market.</p>
                 </div>
             </div>
         </div>
     </div>
-</section>
+</div>
 
 <!-- QUOTE -->
-<div class="big-quote">
-    <blockquote>"Gold is money. <span>Everything else is credit.</span>"</blockquote>
-    <cite>— J.P. Morgan, testifying before the US Congress, 1912</cite>
+<div class="quote-outer">
+    <div class="inner">
+        <blockquote>"Gold is money. <span>Everything else is credit.</span>"</blockquote>
+        <cite>— J.P. Morgan, testifying before the US Congress, 1912</cite>
+    </div>
 </div>
 
 <!-- HOW TO INVEST -->
-<section id="invest">
-    <div class="page-inner">
+<div class="sec-outer" id="invest">
+    <div class="inner">
         <div class="sec-label">Investment Guide</div>
         <h2 class="sec-title">How to Invest in Precious Metals</h2>
         <p class="sec-body">There are multiple ways to gain exposure to gold and silver, each with its own risk profile, costs, and advantages. Understanding the differences helps you choose the right approach for your financial goals.</p>
 
-        <div class="cards">
+        <div class="cards-grid">
             <div class="card">
                 <div class="card-icon">🏅</div>
                 <h3>Physical Gold &amp; Silver</h3>
-                <p>Buying physical bars or coins gives you direct ownership with no counterparty risk. You own the metal outright. The trade-offs are storage costs, insurance, and the premium paid over spot price when buying. Commonly purchased in denominations of 1 oz, 10 oz, or 1 kg bars.</p>
+                <p>Buying physical bars or coins gives you direct ownership with no counterparty risk. The trade-offs are storage costs, insurance, and the premium paid over spot price when buying.</p>
             </div>
             <div class="card">
                 <div class="card-icon">📈</div>
                 <h3>Gold &amp; Silver ETFs</h3>
-                <p>ETFs track the price of physical gold or silver and trade on stock exchanges like regular shares. They offer easy liquidity, no storage concerns, and low transaction costs. Major gold ETFs include SPDR Gold Shares (GLD) and iShares Gold Trust (IAU). Ideal for investors who want price exposure without physical logistics.</p>
+                <p>ETFs track the price of physical gold or silver and trade on stock exchanges like regular shares. They offer easy liquidity, no storage concerns, and low transaction costs — ideal for price exposure without logistics.</p>
             </div>
             <div class="card">
                 <div class="card-icon">⛏️</div>
                 <h3>Mining Stocks</h3>
-                <p>Shares of gold or silver mining companies provide leveraged exposure to metal prices — when gold rises 10%, a mining stock might rise 20-30%, but losses can be equally amplified. Mining stocks also carry operational risks including management, production costs, and geopolitical exposure in mining regions.</p>
+                <p>Shares of gold or silver mining companies provide leveraged exposure to metal prices. Mining stocks also carry operational risks including management decisions, production costs, and geopolitical exposure.</p>
             </div>
             <div class="card">
                 <div class="card-icon">📜</div>
                 <h3>Futures &amp; Options</h3>
-                <p>Gold and silver futures are contracts traded on exchanges like COMEX that allow you to buy or sell at a set price on a future date. These are advanced instruments used by sophisticated traders and institutional investors to hedge or speculate. They require margin and carry significant risk of loss.</p>
+                <p>Gold and silver futures are contracts traded on exchanges like COMEX that allow you to buy or sell at a set price on a future date. These are advanced instruments used by sophisticated traders and institutions.</p>
             </div>
             <div class="card">
                 <div class="card-icon">💍</div>
                 <h3>Jewelry as an Asset</h3>
-                <p>In many cultures, particularly in South Asia and the Middle East, gold jewelry serves a dual purpose as both adornment and savings. However, jewelry typically carries a high "making charge" premium over raw gold value, which makes it a less efficient investment vehicle compared to bars or ETFs.</p>
+                <p>In many cultures, particularly in South Asia and the Middle East, gold jewelry serves a dual purpose as adornment and savings. However, jewelry typically carries a making-charge premium over raw gold value.</p>
             </div>
             <div class="card">
                 <div class="card-icon">🏦</div>
                 <h3>Gold Savings Accounts</h3>
-                <p>Some banks and fintech platforms offer digital gold accounts that allow you to buy fractional amounts of gold, often starting from as little as $1. The provider holds the physical gold on your behalf. These are convenient for small investors but introduce counterparty risk if the provider faces financial difficulties.</p>
+                <p>Some banks and fintech platforms offer digital gold accounts allowing you to buy fractional amounts starting from very small sums. The provider holds the physical gold on your behalf in secure vaults.</p>
             </div>
         </div>
     </div>
-</section>
+</div>
 
 <!-- GOLD VS SILVER -->
-<section style="background: var(--dark);">
-    <div class="page-inner">
+<div class="sec-outer alt">
+    <div class="inner">
         <div class="sec-label">Comparison</div>
         <h2 class="sec-title">Gold vs Silver: Key Differences</h2>
         <p class="sec-body">While gold and silver often move in the same direction, they are fundamentally different assets. Here's how they compare across the dimensions that matter most to investors.</p>
 
-        <table class="compare-table" style="margin-top:36px;">
-            <thead>
-                <tr>
-                    <th>Attribute</th>
-                    <th>Gold</th>
-                    <th>Silver</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Primary Role</td>
-                    <td>Monetary asset, store of value</td>
-                    <td>Industrial commodity + investment</td>
-                </tr>
-                <tr>
-                    <td>Volatility</td>
-                    <td>Lower — more stable price movements</td>
-                    <td>Higher — larger percentage swings</td>
-                </tr>
-                <tr>
-                    <td>Industrial Demand</td>
-                    <td>~10% of total demand</td>
-                    <td>~50% of total demand</td>
-                </tr>
-                <tr>
-                    <td>Central Bank Role</td>
-                    <td>Major reserve asset held by nations</td>
-                    <td>Not held as a reserve asset</td>
-                </tr>
-                <tr>
-                    <td>Accessibility</td>
-                    <td>High cost per unit</td>
-                    <td>More affordable entry point</td>
-                </tr>
-                <tr>
-                    <td>Liquidity</td>
-                    <td>Extremely liquid globally</td>
-                    <td>Very liquid but slightly less deep market</td>
-                </tr>
-                <tr>
-                    <td>Key Demand Driver</td>
-                    <td>Jewelry, investment, central banks</td>
-                    <td>Electronics, solar energy, medicine</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Attribute</th>
+                        <th>Gold</th>
+                        <th>Silver</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Primary Role</td>
+                        <td>Monetary asset, store of value</td>
+                        <td>Industrial commodity + investment</td>
+                    </tr>
+                    <tr>
+                        <td>Volatility</td>
+                        <td>Lower — more stable price movements</td>
+                        <td>Higher — larger percentage swings</td>
+                    </tr>
+                    <tr>
+                        <td>Industrial Demand</td>
+                        <td>~10% of total demand</td>
+                        <td>~50% of total demand</td>
+                    </tr>
+                    <tr>
+                        <td>Central Bank Role</td>
+                        <td>Major reserve asset held by nations</td>
+                        <td>Not held as a national reserve asset</td>
+                    </tr>
+                    <tr>
+                        <td>Accessibility</td>
+                        <td>High cost per unit</td>
+                        <td>More affordable entry point</td>
+                    </tr>
+                    <tr>
+                        <td>Liquidity</td>
+                        <td>Extremely liquid globally</td>
+                        <td>Very liquid but slightly less deep market</td>
+                    </tr>
+                    <tr>
+                        <td>Key Demand Driver</td>
+                        <td>Jewelry, investment, central banks</td>
+                        <td>Electronics, solar energy, medicine</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
-</section>
+</div>
 
 <!-- CTA -->
-<div class="cta-block">
-    <div>
-        <h2>Track Live Gold &amp; Silver<br>Prices on GoldRateX</h2>
-        <p>Real-time data · All karats · Global markets · Free access</p>
+<div class="cta-outer">
+    <div class="inner">
+        <div>
+            <h2>Track Live Gold &amp; Silver<br>Prices on GoldRateX</h2>
+            <p>Real-time data · All karats · Global markets · Free access</p>
+        </div>
+        <a href="https://goldratex.com/" class="btn-black" target="_blank" rel="noopener">Open GoldRateX.com →</a>
     </div>
-    <a href="https://goldratex.com/" class="btn-black" target="_blank" rel="noopener">Open GoldRateX.com →</a>
 </div>
 
 <!-- FOOTER -->
-<footer>
-    <div class="footer-top">
-        <div>
-            <div class="f-logo">GoldRateX</div>
-            <p class="f-desc">Your trusted source for precious metals education and live market data. Track gold, silver, platinum, and more — with real-time prices updated every second.</p>
-            <a href="https://goldratex.com/" class="f-link" target="_blank" rel="noopener">Visit GoldRateX.com →</a>
+<div class="footer-outer">
+    <div class="inner">
+        <div class="footer-grid">
+            <div>
+                <div class="f-logo">GoldRateX</div>
+                <p class="f-desc">Your trusted source for precious metals education and live market data. Track gold, silver, platinum, and more — with real-time prices updated every second.</p>
+                <a href="https://goldratex.com/" class="f-link" target="_blank" rel="noopener">Visit GoldRateX.com →</a>
+            </div>
+            <div class="footer-cols">
+                <div class="f-col">
+                    <h5>Metals</h5>
+                    <ul>
+                        <li><a href="https://goldratex.com/" target="_blank" rel="noopener">Gold Prices</a></li>
+                        <li><a href="https://goldratex.com/" target="_blank" rel="noopener">Silver Prices</a></li>
+                        <li><a href="https://goldratex.com/" target="_blank" rel="noopener">Platinum</a></li>
+                        <li><a href="https://goldratex.com/" target="_blank" rel="noopener">Palladium</a></li>
+                    </ul>
+                </div>
+                <div class="f-col">
+                    <h5>Tools</h5>
+                    <ul>
+                        <li><a href="https://goldratex.com/" target="_blank" rel="noopener">Live Charts</a></li>
+                        <li><a href="https://goldratex.com/" target="_blank" rel="noopener">Karat Calculator</a></li>
+                        <li><a href="https://goldratex.com/" target="_blank" rel="noopener">Price Alerts</a></li>
+                        <li><a href="https://goldratex.com/" target="_blank" rel="noopener">Historical Data</a></li>
+                    </ul>
+                </div>
+                <div class="f-col">
+                    <h5>Markets</h5>
+                    <ul>
+                        <li><a href="https://goldratex.com/" target="_blank" rel="noopener">USD / Gold</a></li>
+                        <li><a href="https://goldratex.com/" target="_blank" rel="noopener">EUR / Gold</a></li>
+                        <li><a href="https://goldratex.com/" target="_blank" rel="noopener">INR / Gold</a></li>
+                        <li><a href="https://goldratex.com/" target="_blank" rel="noopener">AED / Gold</a></li>
+                    </ul>
+                </div>
+            </div>
         </div>
-        <div class="f-col">
-            <h5>Metals</h5>
-            <ul>
-                <li><a href="https://goldratex.com/" target="_blank" rel="noopener">Gold Prices</a></li>
-                <li><a href="https://goldratex.com/" target="_blank" rel="noopener">Silver Prices</a></li>
-                <li><a href="https://goldratex.com/" target="_blank" rel="noopener">Platinum</a></li>
-                <li><a href="https://goldratex.com/" target="_blank" rel="noopener">Palladium</a></li>
-            </ul>
-        </div>
-        <div class="f-col">
-            <h5>Tools</h5>
-            <ul>
-                <li><a href="https://goldratex.com/" target="_blank" rel="noopener">Live Charts</a></li>
-                <li><a href="https://goldratex.com/" target="_blank" rel="noopener">Karat Calculator</a></li>
-                <li><a href="https://goldratex.com/" target="_blank" rel="noopener">Price Alerts</a></li>
-                <li><a href="https://goldratex.com/" target="_blank" rel="noopener">Historical Data</a></li>
-            </ul>
-        </div>
-        <div class="f-col">
-            <h5>Markets</h5>
-            <ul>
-                <li><a href="https://goldratex.com/" target="_blank" rel="noopener">USD / Gold</a></li>
-                <li><a href="https://goldratex.com/" target="_blank" rel="noopener">EUR / Gold</a></li>
-                <li><a href="https://goldratex.com/" target="_blank" rel="noopener">INR / Gold</a></li>
-                <li><a href="https://goldratex.com/" target="_blank" rel="noopener">AED / Gold</a></li>
-            </ul>
+        <div class="footer-bottom">
+            <p>© 2025 GoldRateX. Content is for informational purposes only. Not financial advice.</p>
+            <a href="https://goldratex.com/" target="_blank" rel="noopener">goldratex.com</a>
         </div>
     </div>
-    <div class="footer-bottom">
-        <p>© 2025 GoldRateX. Content is for informational purposes only. Not financial advice.</p>
-        <a href="https://goldratex.com/" target="_blank" rel="noopener">goldratex.com</a>
-    </div>
-</footer>
+</div>
+
+<script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        hamburger.classList.toggle('open', isOpen);
+        hamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Close menu when a nav link is clicked
+    document.querySelectorAll('.menu-link').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            hamburger.classList.remove('open');
+            hamburger.setAttribute('aria-expanded', false);
+        });
+    });
+</script>
 
 </body>
 </html>
